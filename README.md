@@ -23,24 +23,34 @@ Set-Location $root
 git clone https://github.com/oneminute816/rsi-data-spring-boot.git
 git clone https://github.com/ymxiong/spring-center.git
 git clone -b dev_rsi https://github.com/ymxiong/rsi-flow.git
+git -C "$root\spring-center" checkout 7818d683929d3e7e1c193bdeb33a17a8e89080af
+git -C "$root\rsi-flow" checkout 93cc223de5bc8f0510801796a46a8ae391725be9
 $mvn = "$root\tools\apache-maven-3.9.11\bin\mvn.cmd"
 $settings = "$root\settings.xml"
-$java = 'C:\Program Files\Zulu\zulu8.98.0.201-ca-jdk8.0.514-win_x64\bin\java.exe'
+$env:JAVA_HOME = 'C:\Program Files\Zulu\zulu8.98.0.201-ca-jdk8.0.514-win_x64'
+$java = Join-Path $env:JAVA_HOME 'bin\java.exe'
 & $java -version
 & $mvn -s $settings -f "$root\rsi-flow\pom.xml" -DskipTests install
 & $mvn -s $settings -f "$root\spring-center\pom.xml" -pl center-starter -am -DskipTests package
 & $mvn -s $settings -f "$root\rsi-data-spring-boot\pom.xml" -pl core-starter -am -DskipTests package
 ```
 
-上述命令假定 Maven 与私服 `settings.xml` 位于示例路径；使用自己机器上的实际路径即可。`spring-center` 与 `rsi-flow` 的核对提交见版本表。若只验证 `/api/bench/health` 与十题 `FLOW_RUN`，不需要运行原项目其他数据库业务接口。
+上述命令假定 Maven、JDK 8 与私服 `settings.xml` 位于示例路径；使用自己机器上的实际路径即可。两处 `checkout` 固定了本次验证使用的上游依赖提交。若只验证 `/api/bench/health` 与十题 `FLOW_RUN`，不需要运行原项目其他数据库业务接口。
 
-新机器先用 Docker 创建 MySQL 8.0.36 和空库，或在本机执行 `docker start task3-mysql` 复用已有容器。十题运行使用工作簿文件；若要运行原项目的其他数据库业务接口，仍需项目方提供对应 schema/初始化数据。密码只在当前终端输入，不写进仓库：
+新机器先用 Docker 创建 MySQL 8.0.36 和空库；已有 `rsi-data-mysql` 容器时，执行 `docker start rsi-data-mysql` 并跳过下面的 `docker run`。十题运行使用工作簿文件；若要运行原项目的其他数据库业务接口，仍需项目方提供对应 schema/初始化数据。密码只在当前终端输入，不写进仓库：
 
 ```powershell
 $root = 'E:\大规模skills'
 $java = 'C:\Program Files\Zulu\zulu8.98.0.201-ca-jdk8.0.514-win_x64\bin\java.exe'
 $dbPassword = Read-Host 'Local MySQL password' -MaskInput
 docker run -d --name rsi-data-mysql -p 127.0.0.1:43477:3306 -e MYSQL_ROOT_PASSWORD=$dbPassword -e MYSQL_DATABASE=skillTesting-coredev-db mysql:8.0.36
+$mysqlReady = $false
+for ($attempt = 0; $attempt -lt 30; $attempt++) {
+    docker exec rsi-data-mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqladmin ping -uroot --silent' *> $null
+    if ($LASTEXITCODE -eq 0) { $mysqlReady = $true; break }
+    Start-Sleep -Seconds 2
+}
+if (-not $mysqlReady) { throw 'MySQL did not become ready on port 43477' }
 $env:SPRING_DATASOURCE_PASSWORD = $dbPassword
 Set-Location "$root\rsi-data-spring-boot"
 Start-Process -FilePath $java -ArgumentList @('-jar', "$root\spring-center\center-starter\target\center-starter-1.0.0-executable.jar", '--spring.profiles.active=dev') -WindowStyle Hidden
@@ -62,7 +72,7 @@ Invoke-RestMethod http://127.0.0.1:33477/api/bench/tasks
 ./scripts/unload-jvm.ps1 -BaseUrl http://127.0.0.1:33477
 ```
 
-第一条命令从前端 HTTP 静态路径读取十份画布、核对本仓库 `bench/cases/caseN.json`，再通过前端代理向后端 POST 固定请求；默认输出 `local-results/cases/result1–10.json`，期望十题各 3/3。第二条命令验证错误候选 0/3、停用后 3/3、误删必需节点被拒及回滚后 3/3。运行会创建工作簿副本，不覆盖原版数据。提交的本次固定案例结果在 [evidence/cases](evidence/cases)。
+第一条命令从前端 HTTP 静态路径读取十份画布、核对本仓库 `bench/cases/caseN.json`，再通过前端代理向后端 POST 固定请求；默认输出 `local-results/cases/result1.json` 至 `result10.json`，期望十题各 3/3。第二条命令验证错误候选 0/3、停用后 3/3、误删必需节点被拒及回滚后 3/3。运行会创建工作簿副本，不覆盖原版数据。提交的本次固定案例结果在 [evidence/cases](evidence/cases)。
 
 数据库 URL、用户名、Eureka 地址与数据路径分别由 `SPRING_DATASOURCE_URL`、`SPRING_DATASOURCE_USERNAME`、`EUREKA_URL`、`BENCH_DATASET_ROOT` 覆盖；输出目录由 `BENCH_OUTPUT_ROOT` 覆盖。默认端口为 MySQL `43477`、Eureka `10096`、后端 `33477`。`local-results/`、`.env*` 与 `settings.xml` 不提交。
 

@@ -4,7 +4,7 @@
 
 **四类交付物**：前端 `public/cases/caseN.json` 是可视化库 `setView()` 加载的画布结构；后端 `bench/cases/caseN.json` 是可直接 POST 到 Spring Boot `/api/engine/flow` 的 `FLOW_RUN` 请求，`params.structure` 包含同一画布；`evidence/cases/resultN.json` 是 Spring Boot 返回的三组运行报告；本文件逐题解释选择、失败和结果。`evidence/cases/ui-caseN.png` 记录在提供的前端页面实际点击运行后的状态。
 
-画布均采用 `validate-input → 题目专用 Skill → validate-output` 的有向链。输入检查验证所需工作表及源数据，专用 Skill 对输入副本实施确定性转换，输出检查确认目标区域生成。参考答案只进入评分函数，不进入 Skill 操作。脚本先从前端静态路径下载案例 JSON，核对与后端请求体一致，再经前端开发代理把请求发给 Spring Boot。**这些是针对所选三组样例的人工可审核结构，不代表自动发现了对全部 SpreadsheetBench 题有效的通用 Skill。**
+画布均采用 `validate-input → 题目专用 Skill → validate-output` 的有向链。输入检查验证所需工作表及源数据，专用 Skill 对输入副本实施确定性转换，输出检查确认目标区域生成。参考答案只进入评分函数，不进入 Skill 操作。十份固定结构按已确定的节点与顺序生成；页面仍允许人工调整、保存和导出。脚本先从前端静态路径下载案例 JSON，核对与后端请求体一致，再经前端开发代理把请求发给 Spring Boot。**这些结构只针对所选三组样例，不代表自动发现了对全部 SpreadsheetBench 题有效的通用 Skill。**
 
 | 案例与原题 | 前端画布 | 后端请求 | 运行结果 | 前端截图 | 三组修复前差异数 → 修复后 |
 | --- | --- | --- | --- | --- | --- |
