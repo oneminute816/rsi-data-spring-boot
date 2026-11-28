@@ -59,6 +59,10 @@ Invoke-RestMethod http://127.0.0.1:33477/api/bench/tasks
 
 数据库 URL、用户名、Eureka 地址与数据路径分别由 `SPRING_DATASOURCE_URL`、`SPRING_DATASOURCE_USERNAME`、`EUREKA_URL`、`BENCH_DATASET_ROOT` 覆盖；输出目录由 `BENCH_OUTPUT_ROOT` 覆盖。默认端口为 MySQL `43477`、Eureka `10096`、后端 `33477`。`local-results/`、`.env*` 与 `settings.xml` 不提交。
 
+## 本机验证结果
+
+在 JDK 8、Maven 3.9.11、MySQL 8.0.36 和 Eureka `10096` 下，新仓库的 `core-starter` 多模块打包成功，应用在 `33477` 启动；`/api/bench/health` 与 `/api/bench/tasks` 返回 200。目标 MySQL 库没有业务表，十题仍由 JVM `FLOW_RUN` 各运行三组，修复后为 **10/10 题、30/30 组通过**。同一批请求经前端开发代理再运行一次，结果仍为 30/30。`unload-jvm.ps1` 的错误候选、停用、拒绝误删及回滚检查通过。这验证了本次十题路径；原项目其他数据库接口未在空库中验证。
+
 ## 实现与 SDD 审查
 
 `FlowCodeRun.flowCodeRun` 仍对应原流程 JSON 的 `FLOW_CODE_RUN`，输入 `structure`、输出字符串 `result`，未改流程契约，因此无需同步平台侧 JSON。`SpreadsheetBenchRunner` 校验画布节点与依赖链、读取三组原版输入、调用 `SpreadsheetSkills`，只在评分时读取参考答案。`FlowEngineService` 的 `finally` 保证异常时释放引擎；`BenchCatalogController` 只提供题目清单和健康检查。
