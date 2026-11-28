@@ -1,0 +1,6 @@
+server:
+  port: 33477
+
+eureka:
+  client:
+    enabled: false

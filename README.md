@@ -1,0 +1,66 @@
+# rsi-data-spring-boot
+
+基于 `ymxiong/rsi-skill-spring-boot` 的完整 Spring Boot 多模块项目。`FLOW_RUN` 接收前端画布结构，由 JVM 内的 Apache POI Skill 处理 SpreadsheetBench 原版工作簿，返回三组输入的修复前后对照。十题清单与结果见 [BENCH_REPORT.md](BENCH_REPORT.md)，脱敏结果和平台截图在 [evidence](evidence)。
+
+## 环境与依赖
+
+| 组件 | 已使用版本 |
+| --- | --- |
+| JDK / Maven | Zulu JDK 8u514 / Maven 3.9.11 |
+| Spring Boot / Apache POI | 2.1.9.RELEASE / 4.1.2 |
+| MySQL / Eureka | Docker MySQL 8.0.36 / `ymxiong/spring-center` `7818d683929d` |
+| 后端基线 / Flow 基座 | `ymxiong/rsi-skill-spring-boot` `ff6db08d5ace` / `ymxiong/rsi-flow` `93cc223de5bc` |
+
+私有 Maven 构件需要项目方提供的 `settings.xml`。该文件可能含凭据，必须留在本机。[bench/dataset](bench/dataset) 包含从 [SpreadsheetBench 官方 v0.1 原版数据](https://github.com/RUCKBReasoning/SpreadsheetBench) 选出的十条 `dataset.json` 记录和对应的 60 个原版工作簿；其他 902 题不在仓库内。原始完整 `dataset.json` 的 SHA-256 是 `E5137ECBEC4273D91344A0C8FEB2AFF2D4A93D5881AC40E490250DFD8DB227DE`，工作簿文件直接从原包复制，没有改写。十题评分默认使用仓库内子集。
+
+## Windows PowerShell 启动
+
+使用 PowerShell 7。将本仓库、`spring-center` 和 `rsi-flow` 放在同一父目录，先克隆依赖，再替换本机路径并依次构建：
+
+```powershell
+$root = 'E:\大规模skills'
+Set-Location $root
+git clone https://github.com/oneminute816/rsi-data-spring-boot.git
+git clone https://github.com/ymxiong/spring-center.git
+git clone -b dev_rsi https://github.com/ymxiong/rsi-flow.git
+$mvn = "$root\tools\apache-maven-3.9.11\bin\mvn.cmd"
+$settings = "$root\settings.xml"
+$java = 'C:\Program Files\Zulu\zulu8.98.0.201-ca-jdk8.0.514-win_x64\bin\java.exe'
+& $java -version
+& $mvn -s $settings -f "$root\rsi-flow\pom.xml" -DskipTests install
+& $mvn -s $settings -f "$root\spring-center\pom.xml" -pl center-starter -am -DskipTests package
+& $mvn -s $settings -f "$root\rsi-data-spring-boot\pom.xml" -pl core-starter -am -DskipTests package
+```
+
+上述命令假定 Maven 与私服 `settings.xml` 位于示例路径；使用自己机器上的实际路径即可。`spring-center` 与 `rsi-flow` 的核对提交见版本表。若只验证 `/api/bench/health` 与十题 `FLOW_RUN`，不需要运行原项目其他数据库业务接口。
+
+新机器先用 Docker 创建 MySQL 8.0.36 和空库，或在本机执行 `docker start task3-mysql` 复用已有容器。十题运行使用工作簿文件；若要运行原项目的其他数据库业务接口，仍需项目方提供对应 schema/初始化数据。密码只在当前终端输入，不写进仓库：
+
+```powershell
+$root = 'E:\大规模skills'
+$java = 'C:\Program Files\Zulu\zulu8.98.0.201-ca-jdk8.0.514-win_x64\bin\java.exe'
+$dbPassword = Read-Host 'Local MySQL password' -MaskInput
+docker run -d --name rsi-data-mysql -p 127.0.0.1:43477:3306 -e MYSQL_ROOT_PASSWORD=$dbPassword -e MYSQL_DATABASE=skillTesting-coredev-db mysql:8.0.36
+$env:SPRING_DATASOURCE_PASSWORD = $dbPassword
+Set-Location "$root\rsi-data-spring-boot"
+Start-Process -FilePath $java -ArgumentList @('-jar', "$root\spring-center\center-starter\target\center-starter-1.0.0-executable.jar", '--spring.profiles.active=dev') -WindowStyle Hidden
+& $java -jar .\core-starter\target\core-starter-1.0.0-executable.jar --spring.profiles.active=dev
+```
+
+最后一条命令保持运行；另开终端确认：
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:10096/eureka/apps
+Invoke-RestMethod http://127.0.0.1:33477/api/bench/health
+Invoke-RestMethod http://127.0.0.1:33477/api/bench/tasks
+```
+
+`/api/bench/tasks` 返回十题；工作簿执行由前端 `/bench` 调用 `POST /api/engine/flow` 的 `FLOW_RUN`。也可在本仓库运行 `./scripts/collect-jvm.ps1 -BaseUrl http://127.0.0.1:33477` 与 `./scripts/unload-jvm.ps1 -BaseUrl http://127.0.0.1:33477`，输出进入被忽略的 `local-results/`，不覆盖原版数据。期望前者为十题各 3/3，后者为错误候选 0/3、停用后 3/3、误删必需节点被拒、回滚后 3/3。运行会创建新的工作簿副本。
+
+数据库 URL、用户名、Eureka 地址与数据路径分别由 `SPRING_DATASOURCE_URL`、`SPRING_DATASOURCE_USERNAME`、`EUREKA_URL`、`BENCH_DATASET_ROOT` 覆盖；输出目录由 `BENCH_OUTPUT_ROOT` 覆盖。默认端口为 MySQL `43477`、Eureka `10096`、后端 `33477`。`local-results/`、`.env*` 与 `settings.xml` 不提交。
+
+## 实现与 SDD 审查
+
+`FlowCodeRun.flowCodeRun` 仍对应原流程 JSON 的 `FLOW_CODE_RUN`，输入 `structure`、输出字符串 `result`，未改流程契约，因此无需同步平台侧 JSON。`SpreadsheetBenchRunner` 校验画布节点与依赖链、读取三组原版输入、调用 `SpreadsheetSkills`，只在评分时读取参考答案。`FlowEngineService` 的 `finally` 保证异常时释放引擎；`BenchCatalogController` 只提供题目清单和健康检查。
+
+所给后端 SDD 以“业务默认只补 FlowCode”为原则。本项目为支持原工程没有的工作簿执行能力，新增了 `core-flow` 辅助类与 POI 依赖，以及只读查询接口；没有修改生成的流程 JSON、模型、DAO 或业务数据库接口。`FLOW_RUN` 的非 SpreadsheetBench 输入保留原有行为。Java Skill 是本项目的十题定制实现，不代表通用 SpreadsheetBench 求解器；评分仅检查指定答案区域的值，公式和样式不在本轮验收范围内。

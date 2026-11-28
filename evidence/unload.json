@@ -1,0 +1,330 @@
+{
+  "task_id": "17-35",
+  "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2",
+  "input_sha256": [
+    "50ba7b30308e0579e4141120349c0c97103fb6b58b315051e9bafd3764c75feb",
+    "3c14d19019942a29c61151f597018c533e13564044320ad02dacf9f1586da467",
+    "37cdfdfd1c7eeae16acb9c7a6a807b29883675885c49bf958fbe671a997f3f53"
+  ],
+  "candidate": {
+    "skills": [
+      "validate-input",
+      "text-date-only",
+      "filter-date-rows",
+      "validate-output"
+    ],
+    "passed_cases": 0,
+    "cases": [
+      {
+        "task_id": "17-35",
+        "case": 1,
+        "view_sha256": "e94f26b1b2e6",
+        "input_sha256": "50ba7b30308e0579e4141120349c0c97103fb6b58b315051e9bafd3764c75feb",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "text-date-only",
+            "skill": "text-date-only",
+            "status": "failed",
+            "reason": "text-date-only skill cannot parse Excel date in I2"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": null,
+        "status": "execution_failed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 2,
+        "view_sha256": "e94f26b1b2e6",
+        "input_sha256": "3c14d19019942a29c61151f597018c533e13564044320ad02dacf9f1586da467",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "text-date-only",
+            "skill": "text-date-only",
+            "status": "failed",
+            "reason": "text-date-only skill cannot parse Excel date in I2"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": null,
+        "status": "execution_failed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 3,
+        "view_sha256": "e94f26b1b2e6",
+        "input_sha256": "37cdfdfd1c7eeae16acb9c7a6a807b29883675885c49bf958fbe671a997f3f53",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "text-date-only",
+            "skill": "text-date-only",
+            "status": "failed",
+            "reason": "text-date-only skill cannot parse Excel date in I2"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1375
+        },
+        "after": null,
+        "status": "execution_failed"
+      }
+    ]
+  },
+  "after_unload": {
+    "skills": [
+      "validate-input",
+      "filter-date-rows",
+      "validate-output"
+    ],
+    "passed_cases": 3,
+    "cases": [
+      {
+        "task_id": "17-35",
+        "case": 1,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "50ba7b30308e0579e4141120349c0c97103fb6b58b315051e9bafd3764c75feb",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 2,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "3c14d19019942a29c61151f597018c533e13564044320ad02dacf9f1586da467",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 3,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "37cdfdfd1c7eeae16acb9c7a6a807b29883675885c49bf958fbe671a997f3f53",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1375
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ]
+  },
+  "missing_core": {
+    "skills": [
+      "validate-input",
+      "validate-output"
+    ],
+    "rejected": true,
+    "reason": "[Runtime]Graph must contain exactly one filter-date-rows Skill"
+  },
+  "rollback": {
+    "skills": [
+      "validate-input",
+      "filter-date-rows",
+      "validate-output"
+    ],
+    "passed_cases": 3,
+    "cases": [
+      {
+        "task_id": "17-35",
+        "case": 1,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "50ba7b30308e0579e4141120349c0c97103fb6b58b315051e9bafd3764c75feb",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 2,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "3c14d19019942a29c61151f597018c533e13564044320ad02dacf9f1586da467",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 3,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "37cdfdfd1c7eeae16acb9c7a6a807b29883675885c49bf958fbe671a997f3f53",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1375
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ]
+  }
+}

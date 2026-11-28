@@ -1,0 +1,82 @@
+[
+  {
+    "id": "17-35",
+    "instruction": "How can I successfully filtering dates in Excel based on the start and end date criteria entered in cells I2 and J2? I have a data range from A1 to E315, the criteria range in cells I2 and J2, and I want the filtered results to start from cell I6. Additionally, cells I2 and J2 are linked to cells M2 and N2, which contain greater than and less than signs respectively. How can I make the code work and ensure readable date formats like '24/03/2023' in cells M2 and N2, potentially using helping columns if necessary?",
+    "spreadsheet_path": "spreadsheet/17-35",
+    "instruction_type": "Sheet-Level Manipulation",
+    "answer_position": "I6:M295",
+    "answer_sheet": "FILTER 5b",
+    "data_position": "A5:N315"
+  },
+  {
+    "id": "19-7",
+    "instruction": "How can I create a macro to split data from the 'LASTROW' sheet into two separate sheets named 'MINUS' and 'PLUS', based on negative and positive values found in column E? Additionally, the macro needs to insert a total row at the end of each column to sum up the values. Every time the macro runs, it must first delete the existing 'MINUS' and 'PLUS' sheets before performing the split operation on the 'LASTROW' sheet.",
+    "spreadsheet_path": "spreadsheet/19-7",
+    "instruction_type": "Sheet-Level Manipulation",
+    "answer_position": "MINUS'!B2:E11,'PLUS'!B2:E5200",
+    "answer_sheet": "MINUS,PLUS",
+    "data_position": "'LASTROW!A1:E5208','MINUS!A1:E5','PLUS!A1:E5'"
+  },
+  {
+    "id": "21-16",
+    "instruction": "I attempted to use a VBA macro to transpose data from a column to a row in Excel for items that have duplicates in column A. I am working with two sheets: the original data resides in a sheet named 'Orig Data,' and I want to place the result in another sheet named 'FinalReport.' Additionally, I don't want to use Power Query because I'm using Excel 2010 which doesn't support it; I'm specifically looking for a VBA solution.  In addition, answers should be printed in the \"FinalReport\" table, starting in the second row. I have provided part of the sample in the table \"FinalRepor\", when you output the answer, please start from cell A1, covering the corresponding sample position.",
+    "spreadsheet_path": "spreadsheet/21-16",
+    "instruction_type": "Sheet-Level Manipulation",
+    "answer_position": "FinalReport'!A2:F5",
+    "answer_sheet": "FinalReport",
+    "data_position": "'FinalReport!A2:F5','Orig Data!A1:B10'"
+  },
+  {
+    "id": "22-47",
+    "instruction": "I need to sort data in column B based on a helper column (J) so that the first entries written in column I are shown first in the output range F:H. Names not listed in column I should be arranged as they are in the original data. The sort should skip empty cells, headers, and duplicate items, where duplicates are defined by identical entries in both column B and C, not just column B. If the helper column I is empty, the sort should default to alphabetical order (A-Z) and still skip empty cells, headers, and duplicate items. Additionally, I need this sorting process to handle new ranges that contain headers and some names in range A:C, as well as changes in the names listed in the helper column I. The final answer should be outputed in columns G and H.",
+    "spreadsheet_path": "spreadsheet/22-47",
+    "instruction_type": "Sheet-Level Manipulation",
+    "answer_position": "F2:H10",
+    "answer_sheet": "sheet1",
+    "data_position": "sheet1!A1:j24',',ورق1!B1:B11'"
+  },
+  {
+    "id": "23-24",
+    "instruction": "How can I automatically delete a word and its associated details in columns B, C, D, and E in my Excel file if the word in column A matches any word found in column I? Manually, I would highlight from A1 to E1 and press CTRL MINUS to shift cells up, but doing this for all duplicates is time-consuming.",
+    "spreadsheet_path": "spreadsheet/23-24",
+    "instruction_type": "Sheet-Level Manipulation",
+    "answer_position": "A1:E1102",
+    "answer_sheet": "Sheet1",
+    "data_position": "A1:I3707"
+  },
+  {
+    "id": 12307,
+    "instruction": "How can I calculate the number of countries each company operates in (meaning they have more than 0 employees in that country), based on two tables: one with a list of companies and another with a list of countries and the corresponding companies with the number of employees?I need to apply a formula to cell I12, I 13 to count how many countries mentioned in Table-1 does ABC  operate in with > 0 employees in that country.",
+    "spreadsheet_path": "spreadsheet/12307",
+    "instruction_type": "Cell-Level Manipulation",
+    "answer_position": "I12:I13"
+  },
+  {
+    "id": 15829,
+    "instruction": "How can I create an Excel formula to look up a tariff from a selection and cross reference it with a usage value to calculate the corresponding monthly fee from a table? I have tried using IF functions and a long formula for one tariff, but I'm looking for a more efficient solution that can handle multiple tariffs and usage scenarios.",
+    "spreadsheet_path": "spreadsheet/15829",
+    "instruction_type": "Cell-Level Manipulation",
+    "answer_position": "B3"
+  },
+  {
+    "id": 34033,
+    "instruction": "How can I create a formula that retrieves data from a column based on whether a given date falls within two adjacent dates (previous and following) in another column, while also meeting a specific condition in a third column? My intention is better explained within the file.",
+    "spreadsheet_path": "spreadsheet/34033",
+    "instruction_type": "Cell-Level Manipulation",
+    "answer_position": "K6:K10"
+  },
+  {
+    "id": 38823,
+    "instruction": "I need a formula to sum values in a range between two dates where a cell contains a specific search term. The values to sum are based on whether the corresponding date falls within the given date range and if the associated cell includes the search term. An example of the expected output is provided in the attached file.",
+    "spreadsheet_path": "spreadsheet/38823",
+    "instruction_type": "Cell-Level Manipulation",
+    "answer_position": "I4:I7"
+  },
+  {
+    "id": 40478,
+    "instruction": "How do I use a formula to extract text from column A in a spreadsheet, starting after the second space character to the right and ending before a dash character? An example of the manually extracted data is provided in column B for reference.",
+    "spreadsheet_path": "spreadsheet/40478",
+    "instruction_type": "Cell-Level Manipulation",
+    "answer_position": "B1:B3"
+  }
+]

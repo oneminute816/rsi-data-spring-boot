@@ -1,0 +1,1182 @@
+[
+  {
+    "task": {
+      "id": "12307",
+      "type": "Cell-Level Manipulation",
+      "category": "条件计数",
+      "answer_position": "I12:I13",
+      "skill": "count-positive-countries",
+      "problem": "按国家名单统计每家公司正员工数所在国家数量",
+      "failure": "输入的 I12:I13 为空",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "12307",
+        "case": 1,
+        "view_sha256": "2eaae2fb0381",
+        "input_sha256": "afb62aff87cc594f619d9fb464372a361b011bfa602c1b2edbe6a5cf8a947d50",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "count-positive-countries",
+            "skill": "count-positive-countries",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!I12: expected 2.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "12307",
+        "case": 2,
+        "view_sha256": "2eaae2fb0381",
+        "input_sha256": "ee088657ecdad137ea877df6e51db46bf8d5c87aebbdc7a0112f6a8b77f6fab9",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "count-positive-countries",
+            "skill": "count-positive-countries",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!I12: expected 2.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "12307",
+        "case": 3,
+        "view_sha256": "2eaae2fb0381",
+        "input_sha256": "3773293064781831f69e2c8ba797c0da91c24d9b8f0970599229b220af20632a",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "count-positive-countries",
+            "skill": "count-positive-countries",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!I12: expected 1.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "15829",
+      "type": "Cell-Level Manipulation",
+      "category": "区间查表",
+      "answer_position": "B3",
+      "skill": "tariff-range-lookup",
+      "problem": "按套餐编号与用量区间查找月费",
+      "failure": "输入的 B3 为空",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "15829",
+        "case": 1,
+        "view_sha256": "f5e0509ce910",
+        "input_sha256": "24105b5d010a407a848bff079ee4278f9a9b69bf0b559041ae997d6c93f2b6a5",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "tariff-range-lookup",
+            "skill": "tariff-range-lookup",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!B3: expected 500.0, got null",
+          "mismatch_count": 1
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "15829",
+        "case": 2,
+        "view_sha256": "f5e0509ce910",
+        "input_sha256": "2433a7b3ea8cf8502fbd88f63fee2be705303fe3aaa2862eb951f4b4ce282d9f",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "tariff-range-lookup",
+            "skill": "tariff-range-lookup",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!B3: expected 0.0, got null",
+          "mismatch_count": 1
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "15829",
+        "case": 3,
+        "view_sha256": "f5e0509ce910",
+        "input_sha256": "9a10f2413424414769dcd55699ab92eec8c95afc69fb64c9158c545de3f68460",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "tariff-range-lookup",
+            "skill": "tariff-range-lookup",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!B3: expected 800.0, got null",
+          "mismatch_count": 1
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "34033",
+      "type": "Cell-Level Manipulation",
+      "category": "日期区间查找",
+      "answer_position": "K6:K10",
+      "skill": "lookup-latest-dated-item",
+      "problem": "按项目、参数和查询日期找到最近的历史记录值",
+      "failure": "输入的 K9:K10 缺失结果",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "34033",
+        "case": 1,
+        "view_sha256": "abd1b6b49f04",
+        "input_sha256": "d63abc4134006009e41edfebb58a08f35997dab9e29d1a2baf529ced5deeeea4",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "lookup-latest-dated-item",
+            "skill": "lookup-latest-dated-item",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "ExcelForum help!K9: expected 301.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "34033",
+        "case": 2,
+        "view_sha256": "abd1b6b49f04",
+        "input_sha256": "e850154d6bd55e5400116f8d96fe8088076d20a98988a81f9c902392e60903e8",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "lookup-latest-dated-item",
+            "skill": "lookup-latest-dated-item",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "ExcelForum help!K9: expected 301.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "34033",
+        "case": 3,
+        "view_sha256": "abd1b6b49f04",
+        "input_sha256": "02d4f75af859e827c702d0025250ced0ed4e591f2d434f4092b0f26b0bd20e19",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "lookup-latest-dated-item",
+            "skill": "lookup-latest-dated-item",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "ExcelForum help!K9: expected 301.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "38823",
+      "type": "Cell-Level Manipulation",
+      "category": "条件求和",
+      "answer_position": "I4:I7",
+      "skill": "sum-date-text-match",
+      "problem": "在日期区间内按文本关键词汇总销量",
+      "failure": "输入的 I6:I7 缺失结果",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "38823",
+        "case": 1,
+        "view_sha256": "c975dc7f9dfe",
+        "input_sha256": "fcd8db9cdcf925bd790b4a832e76eb3b5b85e5d1c9022ffaa904c4e1166fb2aa",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "sum-date-text-match",
+            "skill": "sum-date-text-match",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!I6: expected 9.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "38823",
+        "case": 2,
+        "view_sha256": "c975dc7f9dfe",
+        "input_sha256": "73fb60bb1c1101fc17e49dc9e7732736eed3fce41093820a853d1a87d1da74ee",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "sum-date-text-match",
+            "skill": "sum-date-text-match",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!I6: expected 9.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "38823",
+        "case": 3,
+        "view_sha256": "c975dc7f9dfe",
+        "input_sha256": "2e11402e574a47d872b0cc861643c57f6ee60ac5584203ac0a2d78adde420b50",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "sum-date-text-match",
+            "skill": "sum-date-text-match",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!I6: expected 10.0, got null",
+          "mismatch_count": 2
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "40478",
+      "type": "Cell-Level Manipulation",
+      "category": "文本提取",
+      "answer_position": "B1:B3",
+      "skill": "extract-between-markers",
+      "problem": "提取第二个空格之后和连接号之前的文本",
+      "failure": "输入的 B3 为空",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "40478",
+        "case": 1,
+        "view_sha256": "32900b93b265",
+        "input_sha256": "fc4947026d76988e81763f61c4081f2cbfd5591f99ddb6c97f71d7dbfaca53ab",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "extract-between-markers",
+            "skill": "extract-between-markers",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!B3: expected Camera Server, got null",
+          "mismatch_count": 1
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "40478",
+        "case": 2,
+        "view_sha256": "32900b93b265",
+        "input_sha256": "db67df59ee21d13179612adfb0f8d803f5d204964322cbc9b8adf80ba4ee378f",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "extract-between-markers",
+            "skill": "extract-between-markers",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!B3: expected Camera Server, got null",
+          "mismatch_count": 1
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "40478",
+        "case": 3,
+        "view_sha256": "32900b93b265",
+        "input_sha256": "d92f3258471f8e72f73202d213dc45d216af88743f59de9a9a631bba8f2f5c89",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "extract-between-markers",
+            "skill": "extract-between-markers",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!B3: expected Server, got null",
+          "mismatch_count": 1
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "21-16",
+      "type": "Sheet-Level Manipulation",
+      "category": "跨表转置",
+      "answer_position": "FinalReport'!A2:F5",
+      "skill": "transpose-duplicate-groups",
+      "problem": "将 Orig Data 的重复键分组后横向写入 FinalReport",
+      "failure": "输入的 FinalReport 缺少部分目标单元格",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "21-16",
+        "case": 1,
+        "view_sha256": "ea77062cb267",
+        "input_sha256": "1b7eb2301479b679d151eaac3c1082c1dbdbfcc71e26890b3f96a6ded29a0d2a",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "transpose-duplicate-groups",
+            "skill": "transpose-duplicate-groups",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FinalReport!A2: expected 2.0, got null",
+          "mismatch_count": 9
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "21-16",
+        "case": 2,
+        "view_sha256": "ea77062cb267",
+        "input_sha256": "9eb32a2a30694cdff3eb54b4204e83f9246659ae2afdf3ef4f8a2d598c0e90a8",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "transpose-duplicate-groups",
+            "skill": "transpose-duplicate-groups",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FinalReport!A2: expected 2.0, got null",
+          "mismatch_count": 10
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "21-16",
+        "case": 3,
+        "view_sha256": "ea77062cb267",
+        "input_sha256": "4a9ec6a0731714b3b25fa2510ca8d8b2abbcfc3b0459e26af5f9c2ced6291dd8",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "transpose-duplicate-groups",
+            "skill": "transpose-duplicate-groups",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FinalReport!A4: expected 4.0, got null",
+          "mismatch_count": 3
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "17-35",
+      "type": "Sheet-Level Manipulation",
+      "category": "日期筛选",
+      "answer_position": "I6:M295",
+      "skill": "filter-date-rows",
+      "problem": "用 I2:J2 日期条件筛选 A:E 到 I:M",
+      "failure": "输入的 I6:M295 为空",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "17-35",
+        "case": 1,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "50ba7b30308e0579e4141120349c0c97103fb6b58b315051e9bafd3764c75feb",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 2,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "3c14d19019942a29c61151f597018c533e13564044320ad02dacf9f1586da467",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1445
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "17-35",
+        "case": 3,
+        "view_sha256": "0056e0493bfc",
+        "input_sha256": "37cdfdfd1c7eeae16acb9c7a6a807b29883675885c49bf958fbe671a997f3f53",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "filter-date-rows",
+            "skill": "filter-date-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "FILTER 5b!I6: expected 45009.0, got null",
+          "mismatch_count": 1375
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "19-7",
+      "type": "Sheet-Level Manipulation",
+      "category": "按符号拆表",
+      "answer_position": "MINUS'!B2:E11,'PLUS'!B2:E5200",
+      "skill": "split-positive-negative",
+      "problem": "按 E 列正负拆分 LASTROW 并生成 MINUS 和 PLUS",
+      "failure": "输入缺少 MINUS 和 PLUS 工作表",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "19-7",
+        "case": 1,
+        "view_sha256": "7ba440f5d548",
+        "input_sha256": "446aa67ad872ebd5a2ea7c7bb31583afba6171817116398ed19949a6ae779d09",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "split-positive-negative",
+            "skill": "split-positive-negative",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "missing sheet: MINUS",
+          "mismatch_count": null
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "19-7",
+        "case": 2,
+        "view_sha256": "7ba440f5d548",
+        "input_sha256": "8d4dea4720e4164df232c155b26ecf6faa8558192540044854109c30d122ae2f",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "split-positive-negative",
+            "skill": "split-positive-negative",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "missing sheet: MINUS",
+          "mismatch_count": null
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "19-7",
+        "case": 3,
+        "view_sha256": "7ba440f5d548",
+        "input_sha256": "2f44963e64a2d44d4eb04e1cdadd49c0841e227d70ccc16b249a38c3dcef02f0",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "split-positive-negative",
+            "skill": "split-positive-negative",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "missing sheet: MINUS",
+          "mismatch_count": null
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "22-47",
+      "type": "Sheet-Level Manipulation",
+      "category": "排序去重",
+      "answer_position": "F2:H10",
+      "skill": "priority-sort-deduplicate",
+      "problem": "按 J 列优先顺序排序 B:C，按两列组合去重",
+      "failure": "输入的 G2:H10 为空",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "22-47",
+        "case": 1,
+        "view_sha256": "1303bbf9e7d6",
+        "input_sha256": "d06080c377499133d6ccb6a0efc9a88f78cfa98b3ea76b53c2443acbf21afa6e",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "priority-sort-deduplicate",
+            "skill": "priority-sort-deduplicate",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "sheet1!G2: expected HASSAN, got null",
+          "mismatch_count": 18
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "22-47",
+        "case": 2,
+        "view_sha256": "1303bbf9e7d6",
+        "input_sha256": "fbe3801e687c86aa123e5cadd820daa1a92bc31fd8d3c8e57a19e2716cf376a7",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "priority-sort-deduplicate",
+            "skill": "priority-sort-deduplicate",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "sheet1!G2: expected HASSAN, got null",
+          "mismatch_count": 18
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "22-47",
+        "case": 3,
+        "view_sha256": "1303bbf9e7d6",
+        "input_sha256": "69a829a2d3f96e804af5c8dd5cdc14adfb3688699a06591959a140433e86a6bd",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "priority-sort-deduplicate",
+            "skill": "priority-sort-deduplicate",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "sheet1!G2: expected HASSAN, got null",
+          "mismatch_count": 18
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  },
+  {
+    "task": {
+      "id": "23-24",
+      "type": "Sheet-Level Manipulation",
+      "category": "匹配删除",
+      "answer_position": "A1:E1102",
+      "skill": "delete-matching-rows",
+      "problem": "删去 A 列出现在 I 列清单中的行并上移 A:E",
+      "failure": "输入 A:E 保留了应删除的匹配项",
+      "params": {}
+    },
+    "cases": [
+      {
+        "task_id": "23-24",
+        "case": 1,
+        "view_sha256": "4febb777ffd2",
+        "input_sha256": "9edd14173d1e42f481a909f07e9ad9e56c2c38c0782f20a25cf6280020ce9cd5",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "delete-matching-rows",
+            "skill": "delete-matching-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!A1: expected BACALAOS, got ATALAYAS",
+          "mismatch_count": 3713
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "23-24",
+        "case": 2,
+        "view_sha256": "4febb777ffd2",
+        "input_sha256": "5b44bed9f042b9d3da051e0c6cffeb7f7ba6af951cdb2796b5cc0efd62ff318f",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "delete-matching-rows",
+            "skill": "delete-matching-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!A1: expected BACALAOS, got ATALAYAS",
+          "mismatch_count": 3713
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "task_id": "23-24",
+        "case": 3,
+        "view_sha256": "4febb777ffd2",
+        "input_sha256": "3a0ef561f64bde36b08e1d3fe46b5fc27dccbf02974ac9922d3f66caeffb4db3",
+        "steps": [
+          {
+            "node": "validate-input",
+            "skill": "validate-input",
+            "status": "completed"
+          },
+          {
+            "node": "delete-matching-rows",
+            "skill": "delete-matching-rows",
+            "status": "completed"
+          },
+          {
+            "node": "validate-output",
+            "skill": "validate-output",
+            "status": "completed"
+          }
+        ],
+        "before": {
+          "passed": false,
+          "reason": "Sheet1!A1: expected BACALAOS, got ATALAYAS",
+          "mismatch_count": 3713
+        },
+        "after": {
+          "passed": true,
+          "reason": "all target cells match",
+          "mismatch_count": 0
+        },
+        "status": "completed"
+      }
+    ],
+    "passed": true,
+    "executor": "rsi-skill-spring-boot / JVM / Apache POI 4.1.2"
+  }
+]
