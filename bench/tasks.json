@@ -1,12 +1,112 @@
 [
-  {"id":"12307","type":"Cell-Level Manipulation","category":"条件计数","answer_position":"I12:I13","skill":"count-positive-countries","problem":"按国家名单统计每家公司正员工数所在国家数量","failure":"输入的 I12:I13 为空","params":{}},
-  {"id":"15829","type":"Cell-Level Manipulation","category":"区间查表","answer_position":"B3","skill":"tariff-range-lookup","problem":"按套餐编号与用量区间查找月费","failure":"输入的 B3 为空","params":{}},
-  {"id":"34033","type":"Cell-Level Manipulation","category":"日期区间查找","answer_position":"K6:K10","skill":"lookup-latest-dated-item","problem":"按项目、参数和查询日期找到最近的历史记录值","failure":"输入的 K9:K10 缺失结果","params":{}},
-  {"id":"38823","type":"Cell-Level Manipulation","category":"条件求和","answer_position":"I4:I7","skill":"sum-date-text-match","problem":"在日期区间内按文本关键词汇总销量","failure":"输入的 I6:I7 缺失结果","params":{}},
-  {"id":"40478","type":"Cell-Level Manipulation","category":"文本提取","answer_position":"B1:B3","skill":"extract-between-markers","problem":"提取第二个空格之后和连接号之前的文本","failure":"输入的 B3 为空","params":{}},
-  {"id":"21-16","type":"Sheet-Level Manipulation","category":"跨表转置","answer_position":"FinalReport'!A2:F5","skill":"transpose-duplicate-groups","problem":"将 Orig Data 的重复键分组后横向写入 FinalReport","failure":"输入的 FinalReport 缺少部分目标单元格","params":{}},
-  {"id":"17-35","type":"Sheet-Level Manipulation","category":"日期筛选","answer_position":"I6:M295","skill":"filter-date-rows","problem":"用 I2:J2 日期条件筛选 A:E 到 I:M","failure":"输入的 I6:M295 为空","params":{}},
-  {"id":"19-7","type":"Sheet-Level Manipulation","category":"按符号拆表","answer_position":"MINUS'!B2:E11,'PLUS'!B2:E5200","skill":"split-positive-negative","problem":"按 E 列正负拆分 LASTROW 并生成 MINUS 和 PLUS","failure":"输入缺少 MINUS 和 PLUS 工作表","params":{}},
-  {"id":"22-47","type":"Sheet-Level Manipulation","category":"排序去重","answer_position":"F2:H10","skill":"priority-sort-deduplicate","problem":"按 J 列优先顺序排序 B:C，按两列组合去重","failure":"输入的 G2:H10 为空","params":{}},
-  {"id":"23-24","type":"Sheet-Level Manipulation","category":"匹配删除","answer_position":"A1:E1102","skill":"delete-matching-rows","problem":"删去 A 列出现在 I 列清单中的行并上移 A:E","failure":"输入 A:E 保留了应删除的匹配项","params":{}}
+  {
+    "id": "12307",
+    "type": "Cell-Level Manipulation",
+    "category": "条件计数",
+    "answer_position": "I12:I13",
+    "skill": "count-positive-countries",
+    "problem": "按国家名单统计每家公司正员工数所在国家数量",
+    "failure": "输入的 I12:I13 为空",
+    "params": {},
+    "case_number": 1
+  },
+  {
+    "id": "15829",
+    "type": "Cell-Level Manipulation",
+    "category": "区间查表",
+    "answer_position": "B3",
+    "skill": "tariff-range-lookup",
+    "problem": "按套餐编号与用量区间查找月费",
+    "failure": "输入的 B3 为空",
+    "params": {},
+    "case_number": 2
+  },
+  {
+    "id": "34033",
+    "type": "Cell-Level Manipulation",
+    "category": "日期区间查找",
+    "answer_position": "K6:K10",
+    "skill": "lookup-latest-dated-item",
+    "problem": "按项目、参数和查询日期找到最近的历史记录值",
+    "failure": "输入的 K9:K10 缺失结果",
+    "params": {},
+    "case_number": 3
+  },
+  {
+    "id": "38823",
+    "type": "Cell-Level Manipulation",
+    "category": "条件求和",
+    "answer_position": "I4:I7",
+    "skill": "sum-date-text-match",
+    "problem": "在日期区间内按文本关键词汇总销量",
+    "failure": "输入的 I6:I7 缺失结果",
+    "params": {},
+    "case_number": 4
+  },
+  {
+    "id": "40478",
+    "type": "Cell-Level Manipulation",
+    "category": "文本提取",
+    "answer_position": "B1:B3",
+    "skill": "extract-between-markers",
+    "problem": "提取第二个空格之后和连接号之前的文本",
+    "failure": "输入的 B3 为空",
+    "params": {},
+    "case_number": 5
+  },
+  {
+    "id": "21-16",
+    "type": "Sheet-Level Manipulation",
+    "category": "跨表转置",
+    "answer_position": "FinalReport'!A2:F5",
+    "skill": "transpose-duplicate-groups",
+    "problem": "将 Orig Data 的重复键分组后横向写入 FinalReport",
+    "failure": "输入的 FinalReport 缺少部分目标单元格",
+    "params": {},
+    "case_number": 6
+  },
+  {
+    "id": "17-35",
+    "type": "Sheet-Level Manipulation",
+    "category": "日期筛选",
+    "answer_position": "I6:M295",
+    "skill": "filter-date-rows",
+    "problem": "用 I2:J2 日期条件筛选 A:E 到 I:M",
+    "failure": "输入的 I6:M295 为空",
+    "params": {},
+    "case_number": 7
+  },
+  {
+    "id": "19-7",
+    "type": "Sheet-Level Manipulation",
+    "category": "按符号拆表",
+    "answer_position": "MINUS'!B2:E11,'PLUS'!B2:E5200",
+    "skill": "split-positive-negative",
+    "problem": "按 E 列正负拆分 LASTROW 并生成 MINUS 和 PLUS",
+    "failure": "输入缺少 MINUS 和 PLUS 工作表",
+    "params": {},
+    "case_number": 8
+  },
+  {
+    "id": "22-47",
+    "type": "Sheet-Level Manipulation",
+    "category": "排序去重",
+    "answer_position": "F2:H10",
+    "skill": "priority-sort-deduplicate",
+    "problem": "按 J 列优先顺序排序 B:C，按两列组合去重",
+    "failure": "输入的 G2:H10 为空",
+    "params": {},
+    "case_number": 9
+  },
+  {
+    "id": "23-24",
+    "type": "Sheet-Level Manipulation",
+    "category": "匹配删除",
+    "answer_position": "A1:E1102",
+    "skill": "delete-matching-rows",
+    "problem": "删去 A 列出现在 I 列清单中的行并上移 A:E",
+    "failure": "输入 A:E 保留了应删除的匹配项",
+    "params": {},
+    "case_number": 10
+  }
 ]

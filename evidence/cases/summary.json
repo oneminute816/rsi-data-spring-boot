@@ -1,0 +1,102 @@
+[
+  {
+    "case_number": 1,
+    "task_id": "12307",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case1.json",
+    "backend_case": "bench/cases/case1.json",
+    "result": "result1.json"
+  },
+  {
+    "case_number": 2,
+    "task_id": "15829",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case2.json",
+    "backend_case": "bench/cases/case2.json",
+    "result": "result2.json"
+  },
+  {
+    "case_number": 3,
+    "task_id": "34033",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case3.json",
+    "backend_case": "bench/cases/case3.json",
+    "result": "result3.json"
+  },
+  {
+    "case_number": 4,
+    "task_id": "38823",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case4.json",
+    "backend_case": "bench/cases/case4.json",
+    "result": "result4.json"
+  },
+  {
+    "case_number": 5,
+    "task_id": "40478",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case5.json",
+    "backend_case": "bench/cases/case5.json",
+    "result": "result5.json"
+  },
+  {
+    "case_number": 6,
+    "task_id": "21-16",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case6.json",
+    "backend_case": "bench/cases/case6.json",
+    "result": "result6.json"
+  },
+  {
+    "case_number": 7,
+    "task_id": "17-35",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case7.json",
+    "backend_case": "bench/cases/case7.json",
+    "result": "result7.json"
+  },
+  {
+    "case_number": 8,
+    "task_id": "19-7",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case8.json",
+    "backend_case": "bench/cases/case8.json",
+    "result": "result8.json"
+  },
+  {
+    "case_number": 9,
+    "task_id": "22-47",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case9.json",
+    "backend_case": "bench/cases/case9.json",
+    "result": "result9.json"
+  },
+  {
+    "case_number": 10,
+    "task_id": "23-24",
+    "before_passed": 0,
+    "after_passed": 3,
+    "passed": true,
+    "frontend_case": "/cases/case10.json",
+    "backend_case": "bench/cases/case10.json",
+    "result": "result10.json"
+  }
+]

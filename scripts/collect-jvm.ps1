@@ -1,39 +1,66 @@
 param(
     [string]$BaseUrl = 'http://localhost:3000/skillTesting-core',
-    [string]$Output = 'local-results/results-jvm.json'
+    [string]$FrontendBaseUrl = 'http://localhost:3000',
+    [string]$OutputDirectory = 'local-results/cases'
 )
 
 $ErrorActionPreference = 'Stop'
-$tasks = (Invoke-RestMethod "$BaseUrl/api/bench/tasks").tasks
-$reports = foreach ($task in $tasks) {
-    $ids = @('validate-input', $task.skill, 'validate-output')
-    $elements = @($ids | ForEach-Object {
-        @{ id = $_; pendant = @{ data = @{ detail = @{ skillId = $_ } } } }
-    })
-    $links = @(
-        @{ fromElementId = $ids[0]; toElementId = $ids[1] },
-        @{ fromElementId = $ids[1]; toElementId = $ids[2] }
-    )
-    $view = @{ id = "spreadsheetbench-$($task.id)"; elements = $elements; links = $links }
-    $request = @{
-        flowId = '@com.horsecoder.common.whuTalent.skillTesting.core/FLOW_RUN'
-        params = @{ structure = ($view | ConvertTo-Json -Depth 12 -Compress) }
-    } | ConvertTo-Json -Depth 15
-    $response = Invoke-RestMethod -Method Post -Uri "$BaseUrl/api/engine/flow" `
-        -ContentType 'application/json' -Body $request -TimeoutSec 180
+$repoRoot = Split-Path $PSScriptRoot -Parent
+$outputRoot = if ([IO.Path]::IsPathRooted($OutputDirectory)) {
+    $OutputDirectory
+} else {
+    Join-Path $repoRoot $OutputDirectory
+}
+New-Item -ItemType Directory -Force -Path $outputRoot | Out-Null
+
+$tasks = Get-Content -LiteralPath (Join-Path $repoRoot 'bench/tasks.json') -Raw | ConvertFrom-Json
+if ($tasks.Count -ne 10) { throw "Expected ten tasks, got $($tasks.Count)" }
+$summary = foreach ($task in ($tasks | Sort-Object case_number)) {
+    $caseNumber = [int]$task.case_number
+    $name = "case$caseNumber.json"
+    $requestPath = Join-Path $repoRoot "bench/cases/$name"
+    $requestBody = Get-Content -LiteralPath $requestPath -Raw
+    $request = $requestBody | ConvertFrom-Json
+    $backendView = $request.params.structure | ConvertFrom-Json
+    $frontendUrl = "$($FrontendBaseUrl.TrimEnd('/'))/cases/$name"
+    $frontendView = Invoke-RestMethod -Uri $frontendUrl -TimeoutSec 30
+    if ($request.flowId -ne '@com.horsecoder.common.whuTalent.skillTesting.core/FLOW_RUN' -or
+        $backendView.id -ne "spreadsheetbench-$($task.id)" -or
+        ($frontendView | ConvertTo-Json -Depth 30 -Compress) -cne
+        ($backendView | ConvertTo-Json -Depth 30 -Compress)) {
+        throw "$name does not match the frontend case or FLOW_RUN contract"
+    }
+
+    $response = Invoke-RestMethod -Method Post -Uri "$($BaseUrl.TrimEnd('/'))/api/engine/flow" `
+        -ContentType 'application/json' -Body $requestBody -TimeoutSec 180
     if (-not $response.result -or -not $response.data.value.result) {
-        throw "FLOW_RUN failed for $($task.id): $($response.message)"
+        throw "FLOW_RUN failed for $name : $($response.message)"
     }
-    $report = $response.data.value.result | ConvertFrom-Json
+    $reportText = $response.data.value.result
+    $report = $reportText | ConvertFrom-Json
     if ($report.task.id -ne $task.id -or $report.cases.Count -ne 3) {
-        throw "Unexpected result for $($task.id)"
+        throw "Unexpected result for $name"
     }
-    Write-Host ("{0}: {1}/3" -f $task.id, @($report.cases | Where-Object { $_.after.passed }).Count)
-    $report
+    Set-Content -LiteralPath (Join-Path $outputRoot "result$caseNumber.json") `
+        -Value $reportText -Encoding utf8
+    $beforePassed = @($report.cases | Where-Object { $_.before.passed }).Count
+    $afterPassed = @($report.cases | Where-Object { $_.after.passed }).Count
+    Write-Host ("case{0} / {1}: before {2}/3, after {3}/3" -f
+        $caseNumber, $task.id, $beforePassed, $afterPassed)
+    [pscustomobject]@{
+        case_number = $caseNumber
+        task_id = $task.id
+        before_passed = $beforePassed
+        after_passed = $afterPassed
+        passed = [bool]$report.passed
+        frontend_case = "/cases/$name"
+        backend_case = "bench/cases/$name"
+        result = "result$caseNumber.json"
+    }
 }
 
-$destination = Join-Path (Get-Location) $Output
-$directory = Split-Path $destination -Parent
-New-Item -ItemType Directory -Force -Path $directory | Out-Null
-$reports | ConvertTo-Json -Depth 15 | Set-Content -Path $destination -Encoding utf8
-"Saved $($reports.Count) JVM reports to $destination"
+$summary | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $outputRoot 'summary.json') -Encoding utf8
+if (@($summary | Where-Object { -not $_.passed -or $_.after_passed -ne 3 }).Count -gt 0) {
+    throw "At least one fixed case did not pass; inspect $outputRoot"
+}
+"Saved ten fixed-case reports to $outputRoot"

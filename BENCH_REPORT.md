@@ -1,5 +1,7 @@
 # 十题问题清单与显式编排结果
 
+本报告说明方法与局限。老师要求的逐题前端画布 JSON、后端 `FLOW_RUN` 请求 JSON、运行结果和原因集中在 [CASES.md](CASES.md)。
+
 ## 数据与判定
 
 使用 SpreadsheetBench 原版 v0.1 的 10 道题。每题使用 `spreadsheet/<题号>/{1,2,3}_<题号>_input.xlsx` 的三组输入；同组的 `_answer.xlsx` 只传给评分函数，不传给 Skill 操作。评分函数在操作前比较原始输入，操作后比较输出副本；原始文件只读。输入文件 SHA-256、画布哈希、逐例首个差异和差异数在 [results.json](evidence/results.json)。

@@ -28,7 +28,7 @@ public class BenchCatalogController {
     public Map<String, String> health() {
         Map<String, String> result = new LinkedHashMap<>();
         result.put("status", "ok");
-        result.put("executor", "rsi-skill-spring-boot / JVM / Apache POI 4.1.2");
+        result.put("executor", "rsi-data-spring-boot / JVM / Apache POI 4.1.2");
         return result;
     }
 }

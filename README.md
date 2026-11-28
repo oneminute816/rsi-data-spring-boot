@@ -1,6 +1,6 @@
 # rsi-data-spring-boot
 
-基于 `ymxiong/rsi-skill-spring-boot` 的完整 Spring Boot 多模块项目。`FLOW_RUN` 接收前端画布结构，由 JVM 内的 Apache POI Skill 处理 SpreadsheetBench 原版工作簿，返回三组输入的修复前后对照。十题清单与结果见 [BENCH_REPORT.md](BENCH_REPORT.md)，脱敏结果和平台截图在 [evidence](evidence)。
+基于 `ymxiong/rsi-skill-spring-boot` 的完整 Spring Boot 多模块项目。`FLOW_RUN` 接收前端画布结构，由 JVM 内的 Apache POI Skill 处理 SpreadsheetBench 原版工作簿，返回三组输入的修复前后对照。**从 [CASES.md](CASES.md) 进入十题逐项复核**：每题都有前端画布 JSON、后端请求 JSON、三组结果、页面截图和原因。方法与局限见 [BENCH_REPORT.md](BENCH_REPORT.md)。
 
 ## 环境与依赖
 
@@ -55,13 +55,20 @@ Invoke-RestMethod http://127.0.0.1:33477/api/bench/health
 Invoke-RestMethod http://127.0.0.1:33477/api/bench/tasks
 ```
 
-`/api/bench/tasks` 返回十题；工作簿执行由前端 `/bench` 调用 `POST /api/engine/flow` 的 `FLOW_RUN`。也可在本仓库运行 `./scripts/collect-jvm.ps1 -BaseUrl http://127.0.0.1:33477` 与 `./scripts/unload-jvm.ps1 -BaseUrl http://127.0.0.1:33477`，输出进入被忽略的 `local-results/`，不覆盖原版数据。期望前者为十题各 3/3，后者为错误候选 0/3、停用后 3/3、误删必需节点被拒、回滚后 3/3。运行会创建新的工作簿副本。
+`/api/bench/tasks` 返回带 `case_number` 的十题。前端首页自动载入相应的 `public/cases/caseN.json`；点击“运行三例”经现有 facade 调用 Spring Boot `FLOW_RUN`。前端 `pnpm dev` 和后端都启动后，在**本后端仓库目录**运行：
+
+```powershell
+./scripts/collect-jvm.ps1
+./scripts/unload-jvm.ps1 -BaseUrl http://127.0.0.1:33477
+```
+
+第一条命令从前端 HTTP 静态路径读取十份画布、核对本仓库 `bench/cases/caseN.json`，再通过前端代理向后端 POST 固定请求；默认输出 `local-results/cases/result1–10.json`，期望十题各 3/3。第二条命令验证错误候选 0/3、停用后 3/3、误删必需节点被拒及回滚后 3/3。运行会创建工作簿副本，不覆盖原版数据。提交的本次固定案例结果在 [evidence/cases](evidence/cases)。
 
 数据库 URL、用户名、Eureka 地址与数据路径分别由 `SPRING_DATASOURCE_URL`、`SPRING_DATASOURCE_USERNAME`、`EUREKA_URL`、`BENCH_DATASET_ROOT` 覆盖；输出目录由 `BENCH_OUTPUT_ROOT` 覆盖。默认端口为 MySQL `43477`、Eureka `10096`、后端 `33477`。`local-results/`、`.env*` 与 `settings.xml` 不提交。
 
 ## 本机验证结果
 
-在 JDK 8、Maven 3.9.11、MySQL 8.0.36 和 Eureka `10096` 下，新仓库的 `core-starter` 多模块打包成功，应用在 `33477` 启动；`/api/bench/health` 与 `/api/bench/tasks` 返回 200。目标 MySQL 库没有业务表，十题仍由 JVM `FLOW_RUN` 各运行三组，修复后为 **10/10 题、30/30 组通过**。同一批请求经前端开发代理再运行一次，结果仍为 30/30。`unload-jvm.ps1` 的错误候选、停用、拒绝误删及回滚检查通过。这验证了本次十题路径；原项目其他数据库接口未在空库中验证。
+在 JDK 8、Maven 3.9.11、MySQL 8.0.36 和 Eureka `10096` 下，`core-starter` 多模块打包成功，应用在 `33477` 启动；`/api/bench/health` 与 `/api/bench/tasks` 返回 200。目标 MySQL 库没有业务表，十题仍由 JVM `FLOW_RUN` 各运行三组。固定请求经前端代理执行，修复前 **0/30**、修复后 **30/30**；浏览器逐题点击也得到十次 HTTP 200 和十次 3/3 页面反馈，见 [逐题证据](CASES.md)。`unload-jvm.ps1` 的错误候选、停用、拒绝误删及回滚检查通过。这验证了本次十题路径；原项目其他数据库接口未在空库中验证。
 
 ## 实现与 SDD 审查
 

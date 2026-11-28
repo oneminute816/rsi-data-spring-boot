@@ -98,7 +98,7 @@ public class SpreadsheetBenchRunner {
         report.put("task", task);
         report.put("cases", cases);
         report.put("passed", passed);
-        report.put("executor", "rsi-skill-spring-boot / JVM / Apache POI 4.1.2");
+        report.put("executor", "rsi-data-spring-boot / JVM / Apache POI 4.1.2");
         return report;
     }
 
