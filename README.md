@@ -108,9 +108,11 @@ python scripts\llm-orchestrate.py --replay --output local-results\llm-replay
 
 `scripts/scan-structures.py` 在本机官方原版 912 条指令上，用词项 TF-IDF 余弦相似度检索同任务类型的十份人工结构，并检查每题三组工作簿是否齐全；完整逐题检索结果留在忽略目录，只公开[全量汇总](evidence/llm/full-dataset-scan.json)。扫描覆盖 **912/912** 条，当前 Java Skill 仅支持十个已实现的题号，另外 **902** 条只得到检索候选、**没有执行或评分**。官方包中有 **7** 题缺少规范的三组文件名或组数。未支持题的最高相似度也只到 `0.3436`，因此不能把相似结构直接当作可运行 Skill；新增题需先实现并验证操作，再扩展后端题目目录。完整工作簿仍只在本机，不上传公开仓库。
 
-本机把官方 `spreadsheetbench_912_v0.1.tar.gz` 解压到 `local-results/full-dataset/` 后，在本仓库运行：
+复核可选的 912 题检索时，从[官方仓库](https://github.com/RUCKBReasoning/SpreadsheetBench)取得 `data/spreadsheetbench_912_v0.1.tar.gz`，放在本仓库根目录。压缩包解出的顶层目录应是 `all_data_912_v0.1`；该目录只保存在 Git 忽略的 `local-results/` 内。随后在本仓库运行：
 
 ```powershell
+New-Item -ItemType Directory -Force local-results/full-dataset | Out-Null
+tar -xf ./spreadsheetbench_912_v0.1.tar.gz -C local-results/full-dataset
 python scripts/scan-structures.py --plan
 python scripts/scan-structures.py --execute
 python scripts/llm-orchestrate.py --evolve-plan
