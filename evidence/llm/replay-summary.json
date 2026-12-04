@@ -1,0 +1,72 @@
+[
+  {
+    "case": 1,
+    "task": "12307",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 2,
+    "task": "15829",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 3,
+    "task": "34033",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 4,
+    "task": "38823",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 5,
+    "task": "40478",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 6,
+    "task": "21-16",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 7,
+    "task": "17-35",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 8,
+    "task": "19-7",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 9,
+    "task": "22-47",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 10,
+    "task": "23-24",
+    "passed": true,
+    "before_passed": 0,
+    "after_passed": 3
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "task": {
+    "id": "17-35",
+    "type": "Sheet-Level Manipulation",
+    "category": "日期筛选",
+    "answer_position": "I6:M295",
+    "skill": "filter-date-rows",
+    "problem": "用 I2:J2 日期条件筛选 A:E 到 I:M",
+    "failure": "输入的 I6:M295 为空",
+    "params": {},
+    "case_number": 7
+  },
+  "cases": [
+    {
+      "task_id": "17-35",
+      "case": 1,
+      "view_sha256": "e8ff767a983e",
+      "input_sha256": "50ba7b30308e0579e4141120349c0c97103fb6b58b315051e9bafd3764c75feb",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "filter-date-rows",
+          "skill": "filter-date-rows",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "FILTER 5b!I6: expected 45009.0, got null",
+        "mismatch_count": 1445
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    },
+    {
+      "task_id": "17-35",
+      "case": 2,
+      "view_sha256": "e8ff767a983e",
+      "input_sha256": "3c14d19019942a29c61151f597018c533e13564044320ad02dacf9f1586da467",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "filter-date-rows",
+          "skill": "filter-date-rows",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "FILTER 5b!I6: expected 45009.0, got null",
+        "mismatch_count": 1445
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    },
+    {
+      "task_id": "17-35",
+      "case": 3,
+      "view_sha256": "e8ff767a983e",
+      "input_sha256": "37cdfdfd1c7eeae16acb9c7a6a807b29883675885c49bf958fbe671a997f3f53",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "filter-date-rows",
+          "skill": "filter-date-rows",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "FILTER 5b!I6: expected 45009.0, got null",
+        "mismatch_count": 1375
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    }
+  ],
+  "passed": true,
+  "executor": "rsi-data-spring-boot / JVM / Apache POI 4.1.2"
+}

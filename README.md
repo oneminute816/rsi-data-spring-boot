@@ -85,3 +85,19 @@ Invoke-RestMethod http://127.0.0.1:33477/api/bench/tasks
 `FlowCodeRun.flowCodeRun` 仍对应原流程 JSON 的 `FLOW_CODE_RUN`，输入 `structure`、输出字符串 `result`，未改流程契约，因此无需同步平台侧 JSON。`SpreadsheetBenchRunner` 校验画布节点与依赖链、读取三组原版输入、调用 `SpreadsheetSkills`，只在评分时读取参考答案。`FlowEngineService` 的 `finally` 保证异常时释放引擎；`BenchCatalogController` 只提供题目清单和健康检查。
 
 所给后端 SDD 以“业务默认只补 FlowCode”为原则。本项目为支持原工程没有的工作簿执行能力，新增了 `core-flow` 辅助类与 POI 依赖，以及只读查询接口；没有修改生成的流程 JSON、模型、DAO 或业务数据库接口。`FLOW_RUN` 的非 SpreadsheetBench 输入保留原有行为。Java Skill 是本项目的十题定制实现，不代表通用 SpreadsheetBench 求解器；评分仅检查指定答案区域的值，公式和样式不在本轮验收范围内。
+
+## 本周：人工结构影响的 LLM 编排
+
+继续使用上面的十题数据、前端画布和 JVM `FLOW_RUN`。`scripts/llm-orchestrate.py` 让 `deepseek/deepseek-flash` 从十个原子操作和一个已知错误候选中选出三节点顺序，再把模型选择变成平台画布，经前端开发代理送到 Spring Boot 执行。模型只看到题目描述、类型和 Skill 能力清单；答案工作簿、`answer_position` 和 `task.skill` 不作为单题答案提供。人工干预条件沿用上周的输入检查与输出检查顺序，并排除 `17-35` 中已失败的 `text-date-only` 候选；中间操作仍由模型选择。无干预条件也要求三个节点及两个检查节点，但不锁定顺序。两种条件使用相同十题、模型、温度 `0`、`max_tokens=250`，每题各调用一次。
+
+运行前先启动本 README 的 MySQL、Eureka、Spring Boot 和前端 README 的 `pnpm dev`。在本仓库目录执行：
+
+```powershell
+& ..\research\.venv\Scripts\python.exe scripts\llm-orchestrate.py --plan
+& ..\research\.venv\Scripts\python.exe scripts\llm-orchestrate.py --execute --publish-views --output local-results\llm-week
+python scripts\llm-orchestrate.py --replay --output local-results\llm-replay
+```
+
+`--execute` 会向模型服务发出 20 次付费请求，需要研究组 `research-llm` 已安装在该 Python 环境，且本机 `research/.env` 或环境变量提供 `THINGO_UNI_API_KEY`、`RESEARCH_PROJECT_ID`、`RESEARCH_USER_ID`；每次调用写入研究组本机用量账本，不提交密钥、原始回复或账本。新机器可以用 `--env-file` 和 `--ledger` 指向自己的本地文件。`--replay` 只用 Python 标准库和已发布画布，不调用模型；老师没有模型密钥也可重跑十题。脚本写工作簿副本到忽略目录，不修改原版输入。
+
+本次固定运行的 [模型决策与状态](evidence/llm/summary.json) 显示：人工结构条件 **10/10 题、30/30 组通过**；无人工结构条件 **7/10 题通过**。无人工结构的 case1、case8 模型正文为空，case6 的 JSON 截断，均标为结构无效，没有替模型补齐或记作评分零分；其余可执行请求的 [逐题 Spring Boot 报告](evidence/llm) 保留修复前后评分与执行节点。[重放摘要](evidence/llm/replay-summary.json) 再次得到十题各 3/3。前端 `public/generated/case1.json` 至 `case10.json` 是这次通过后发布的模型画布，页面可点击“载入 LLM 编排”再运行。一次调用和十道挑选题不足以证明人工约束稳定提高模型成功率，也不覆盖全部 912 题、递归编排、结构检索或进化；这些需要固定更多重复次数并验证样本外题目。

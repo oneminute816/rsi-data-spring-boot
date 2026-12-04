@@ -1,0 +1,119 @@
+{
+  "task": {
+    "id": "34033",
+    "type": "Cell-Level Manipulation",
+    "category": "日期区间查找",
+    "answer_position": "K6:K10",
+    "skill": "lookup-latest-dated-item",
+    "problem": "按项目、参数和查询日期找到最近的历史记录值",
+    "failure": "输入的 K9:K10 缺失结果",
+    "params": {},
+    "case_number": 3
+  },
+  "cases": [
+    {
+      "task_id": "34033",
+      "case": 1,
+      "view_sha256": "9c083cc78cc7",
+      "input_sha256": "d63abc4134006009e41edfebb58a08f35997dab9e29d1a2baf529ced5deeeea4",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "lookup-latest-dated-item",
+          "skill": "lookup-latest-dated-item",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "ExcelForum help!K9: expected 301.0, got null",
+        "mismatch_count": 2
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    },
+    {
+      "task_id": "34033",
+      "case": 2,
+      "view_sha256": "9c083cc78cc7",
+      "input_sha256": "e850154d6bd55e5400116f8d96fe8088076d20a98988a81f9c902392e60903e8",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "lookup-latest-dated-item",
+          "skill": "lookup-latest-dated-item",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "ExcelForum help!K9: expected 301.0, got null",
+        "mismatch_count": 2
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    },
+    {
+      "task_id": "34033",
+      "case": 3,
+      "view_sha256": "9c083cc78cc7",
+      "input_sha256": "02d4f75af859e827c702d0025250ced0ed4e591f2d434f4092b0f26b0bd20e19",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "lookup-latest-dated-item",
+          "skill": "lookup-latest-dated-item",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "ExcelForum help!K9: expected 301.0, got null",
+        "mismatch_count": 2
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    }
+  ],
+  "passed": true,
+  "executor": "rsi-data-spring-boot / JVM / Apache POI 4.1.2"
+}

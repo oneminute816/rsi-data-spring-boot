@@ -1,0 +1,421 @@
+[
+  {
+    "case": 1,
+    "task": "12307",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "357198550cbfda581934dd2102f566c39ded4c299587965c506ac050c7d5348f",
+    "manual_order": [
+      "validate-input",
+      "count-positive-countries",
+      "validate-output"
+    ],
+    "status": "invalid_model_structure",
+    "model_response_id": "6aa0aea8-d926-4625-ac3f-55cb91751ecc",
+    "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "case": 1,
+    "task": "12307",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "87d324d5a588ba0024ca0487ca1c3a4dd766bee7b59cf715ea328a4cf69ccd33",
+    "manual_order": [
+      "validate-input",
+      "count-positive-countries",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "c544e215-7633-4a53-82ce-6dd999a0bc6f",
+    "order": [
+      "validate-input",
+      "count-positive-countries",
+      "validate-output"
+    ],
+    "reason": "先校验输入，按国家名单条件计数每家公司正员工数所在国家数量，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 2,
+    "task": "15829",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "45d7e144abb0529ffa5f196317f340275e3b5d39c2b231b41ad49714e8a78306",
+    "manual_order": [
+      "validate-input",
+      "tariff-range-lookup",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "311c721f-d8ad-4792-be9a-e5c7f6f741fe",
+    "order": [
+      "validate-input",
+      "tariff-range-lookup",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再按套餐编号与用量区间查表得到月费，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 2,
+    "task": "15829",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "41d30d349ad9081a07c78fc0b5876aa34bd1b41ccd5148d0a4f61a0577c2f35e",
+    "manual_order": [
+      "validate-input",
+      "tariff-range-lookup",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "0c51b9ea-0246-4504-82ec-84b027e5e303",
+    "order": [
+      "validate-input",
+      "tariff-range-lookup",
+      "validate-output"
+    ],
+    "reason": "先校验输入，按套餐编号与用量区间执行区间查表得到月费，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 3,
+    "task": "34033",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "ff1bc7333c7b1f0d2a5dd4e01f043928d5717b331ba064550964a8400e43df00",
+    "manual_order": [
+      "validate-input",
+      "lookup-latest-dated-item",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "f4333cd8-5d19-4869-9666-249b1ce1356a",
+    "order": [
+      "validate-input",
+      "lookup-latest-dated-item",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再按项目、参数和查询日期查找最近历史记录，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 3,
+    "task": "34033",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "9fb34f001020e8bc119ad43aaa332b931989c74c7072515d948303ed6f2eab87",
+    "manual_order": [
+      "validate-input",
+      "lookup-latest-dated-item",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "f42f9a19-37ce-44e2-bd1e-9448a6c3a67c",
+    "order": [
+      "validate-input",
+      "lookup-latest-dated-item",
+      "validate-output"
+    ],
+    "reason": "该任务需按项目、参数和查询日期查找最近历史记录，中间操作选择“日期区间查找”最匹配；前后按锁定结构分别进行输入和输出校验。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 4,
+    "task": "38823",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "3584c3317a8d4cfac7ec35da50d230ca26f881d899ec4d2a87d1493c44788ad0",
+    "manual_order": [
+      "validate-input",
+      "sum-date-text-match",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "79f3ca66-03a9-47cc-9773-a194c2bf4a6f",
+    "order": [
+      "validate-input",
+      "sum-date-text-match",
+      "validate-output"
+    ],
+    "reason": "先验证输入，再按日期区间和文本关键词条件汇总销量，最后验证输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 4,
+    "task": "38823",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "4ae6d95a7dc732d4acc04cad047a935bcd7b3b0f54cf888b76c2940dba944d08",
+    "manual_order": [
+      "validate-input",
+      "sum-date-text-match",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "efde262c-8883-450b-9fb1-092bc79a10c4",
+    "order": [
+      "validate-input",
+      "sum-date-text-match",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再用 sum-date-text-match 在日期区间内按文本关键词条件汇总销量，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 5,
+    "task": "40478",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "4600e1e5d8795d52b178eb49ee542dc2edaa110bdeccf839bc45f1347d01f650",
+    "manual_order": [
+      "validate-input",
+      "extract-between-markers",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "cd2c93b6-2efe-4e52-8aa1-b7c8697dcee0",
+    "order": [
+      "validate-input",
+      "extract-between-markers",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再用文本提取技能提取第二个空格后、连接号前的文本，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 5,
+    "task": "40478",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "783b5fc1c36bab7830093e78e3888e63a88d15e2481f7ccd84dceecdbd462718",
+    "manual_order": [
+      "validate-input",
+      "extract-between-markers",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "28e10833-0088-4b29-a4c6-702ae95fa878",
+    "order": [
+      "validate-input",
+      "extract-between-markers",
+      "validate-output"
+    ],
+    "reason": "The task is text extraction: extract-between-markers extracts the substring after the second space and before the hyphen, with input and output validation.",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 6,
+    "task": "21-16",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "3a20817e847adb2cd1788f37c163aec4cc6688d222ecb48800a8b263e5b6ebca",
+    "manual_order": [
+      "validate-input",
+      "transpose-duplicate-groups",
+      "validate-output"
+    ],
+    "status": "invalid_model_structure",
+    "model_response_id": "84475013-3527-4bf1-9541-40e7581bc4fa",
+    "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 131 (char 130)"
+  },
+  {
+    "case": 6,
+    "task": "21-16",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "88d440bb646c63755b6fd3b7a457af2c3ddf834b1a92fabae931f60c5d0795db",
+    "manual_order": [
+      "validate-input",
+      "transpose-duplicate-groups",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "9809b6c4-f5c2-48a5-8693-82c815122c07",
+    "order": [
+      "validate-input",
+      "transpose-duplicate-groups",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再用 transpose-duplicate-groups 将 Orig Data 中重复键分组后横向写入 FinalReport，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 7,
+    "task": "17-35",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "388e9edc5d633097fada5b425f5c94a824224694bbf8a0f24c79e0d0647456ce",
+    "manual_order": [
+      "validate-input",
+      "filter-date-rows",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "de7b5072-a3fb-4f4f-96b8-44ebe908492a",
+    "order": [
+      "validate-input",
+      "filter-date-rows",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再按 I2:J2 日期条件筛选 A:E 到 I:M，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 7,
+    "task": "17-35",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "0ca69369412de9526abb32c72dd096e7a6b3fe499e46dedf68c775daf2963dab",
+    "manual_order": [
+      "validate-input",
+      "filter-date-rows",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "d974854b-f179-448b-b477-63652a31ab67",
+    "order": [
+      "validate-input",
+      "filter-date-rows",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再用 filter-date-rows 按 I2:J2 日期条件筛选 A:E 并输出到 I:M，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 8,
+    "task": "19-7",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "326a8e07046831f2f974b3aa1823e774169c155779e42fbcee3759cc7fd8ddbc",
+    "manual_order": [
+      "validate-input",
+      "split-positive-negative",
+      "validate-output"
+    ],
+    "status": "invalid_model_structure",
+    "model_response_id": "f10a6448-679c-4cf0-86e8-2f420db9c4d8",
+    "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "case": 8,
+    "task": "19-7",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "432c9840df70a12bd7fcc0617389ae130b6a3366a3057d7ccf44f020243f2569",
+    "manual_order": [
+      "validate-input",
+      "split-positive-negative",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "be1156b7-fddd-4876-8b0a-cf2b88762650",
+    "order": [
+      "validate-input",
+      "split-positive-negative",
+      "validate-output"
+    ],
+    "reason": "First validate input, then use the sign-based split operation to separate column E into MINUS and PLUS, and finally validate output.",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 9,
+    "task": "22-47",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "ed3bb6601d5dc439f6a40381d5b541ca1532594ec6a34c2cb21b81d9eb5135cb",
+    "manual_order": [
+      "validate-input",
+      "priority-sort-deduplicate",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "26c2977f-379b-4388-a9e4-4e370315a17e",
+    "order": [
+      "validate-input",
+      "priority-sort-deduplicate",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再按 J 列优先级排序 B:C 并按两列组合去重，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 9,
+    "task": "22-47",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "6eef48d9920311b633089faad8305fe02aca9ac2320ad48220e8b084409766d1",
+    "manual_order": [
+      "validate-input",
+      "priority-sort-deduplicate",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "ea5f3875-8839-4d6d-8b68-a133f948b2bb",
+    "order": [
+      "validate-input",
+      "priority-sort-deduplicate",
+      "validate-output"
+    ],
+    "reason": "Use priority-sort-deduplicate to sort B:C by the J-column priority and remove duplicates by the two-column combination, with input validated first and output validated last.",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 10,
+    "task": "23-24",
+    "mode": "baseline",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "a805cb605647632887e1fa4be7543464ceb591e144ee6ff8df614edbe2f1ee69",
+    "manual_order": [
+      "validate-input",
+      "delete-matching-rows",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "3508711b-f0cb-46cf-ad19-65d042bdd472",
+    "order": [
+      "validate-input",
+      "delete-matching-rows",
+      "validate-output"
+    ],
+    "reason": "先用 validate-input 检查工作表与清单输入，再用 delete-matching-rows 删除 A 列命中 I 列清单的行并上移，最后用 validate-output 校验结果。",
+    "before_passed": 0,
+    "after_passed": 3
+  },
+  {
+    "case": 10,
+    "task": "23-24",
+    "mode": "guided",
+    "model": "deepseek/deepseek-flash",
+    "prompt_sha256": "b98acf409711bc635b640f3471e44e708f5c4f6ab36469ed2c4f5a6ca31d8baf",
+    "manual_order": [
+      "validate-input",
+      "delete-matching-rows",
+      "validate-output"
+    ],
+    "status": "passed",
+    "model_response_id": "25e9656d-85cd-4e49-a7ce-6fe5ec4918eb",
+    "order": [
+      "validate-input",
+      "delete-matching-rows",
+      "validate-output"
+    ],
+    "reason": "先校验输入，再用“匹配删除”按 I 列清单删除 A:E 中匹配行并上移，最后校验输出。",
+    "before_passed": 0,
+    "after_passed": 3
+  }
+]

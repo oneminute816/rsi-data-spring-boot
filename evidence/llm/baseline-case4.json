@@ -1,0 +1,119 @@
+{
+  "task": {
+    "id": "38823",
+    "type": "Cell-Level Manipulation",
+    "category": "条件求和",
+    "answer_position": "I4:I7",
+    "skill": "sum-date-text-match",
+    "problem": "在日期区间内按文本关键词汇总销量",
+    "failure": "输入的 I6:I7 缺失结果",
+    "params": {},
+    "case_number": 4
+  },
+  "cases": [
+    {
+      "task_id": "38823",
+      "case": 1,
+      "view_sha256": "ddecc0ac7d2d",
+      "input_sha256": "fcd8db9cdcf925bd790b4a832e76eb3b5b85e5d1c9022ffaa904c4e1166fb2aa",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "sum-date-text-match",
+          "skill": "sum-date-text-match",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "Sheet1!I6: expected 9.0, got null",
+        "mismatch_count": 2
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    },
+    {
+      "task_id": "38823",
+      "case": 2,
+      "view_sha256": "ddecc0ac7d2d",
+      "input_sha256": "73fb60bb1c1101fc17e49dc9e7732736eed3fce41093820a853d1a87d1da74ee",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "sum-date-text-match",
+          "skill": "sum-date-text-match",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "Sheet1!I6: expected 9.0, got null",
+        "mismatch_count": 2
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    },
+    {
+      "task_id": "38823",
+      "case": 3,
+      "view_sha256": "ddecc0ac7d2d",
+      "input_sha256": "2e11402e574a47d872b0cc861643c57f6ee60ac5584203ac0a2d78adde420b50",
+      "steps": [
+        {
+          "node": "validate-input",
+          "skill": "validate-input",
+          "status": "completed"
+        },
+        {
+          "node": "sum-date-text-match",
+          "skill": "sum-date-text-match",
+          "status": "completed"
+        },
+        {
+          "node": "validate-output",
+          "skill": "validate-output",
+          "status": "completed"
+        }
+      ],
+      "before": {
+        "passed": false,
+        "reason": "Sheet1!I6: expected 10.0, got null",
+        "mismatch_count": 2
+      },
+      "after": {
+        "passed": true,
+        "reason": "all target cells match",
+        "mismatch_count": 0
+      },
+      "status": "completed"
+    }
+  ],
+  "passed": true,
+  "executor": "rsi-data-spring-boot / JVM / Apache POI 4.1.2"
+}
