@@ -100,4 +100,21 @@ python scripts\llm-orchestrate.py --replay --output local-results\llm-replay
 
 `--execute` 会向模型服务发出 20 次付费请求，需要研究组 `research-llm` 已安装在该 Python 环境，且本机 `research/.env` 或环境变量提供 `THINGO_UNI_API_KEY`、`RESEARCH_PROJECT_ID`、`RESEARCH_USER_ID`；每次调用写入研究组本机用量账本，不提交密钥、原始回复或账本。新机器可以用 `--env-file` 和 `--ledger` 指向自己的本地文件。`--replay` 只用 Python 标准库和已发布画布，不调用模型；老师没有模型密钥也可重跑十题。脚本写工作簿副本到忽略目录，不修改原版输入。
 
-本次固定运行的 [模型决策与状态](evidence/llm/summary.json) 显示：人工结构条件 **10/10 题、30/30 组通过**；无人工结构条件 **7/10 题通过**。无人工结构的 case1、case8 模型正文为空，case6 的 JSON 截断，均标为结构无效，没有替模型补齐或记作评分零分；其余可执行请求的 [逐题 Spring Boot 报告](evidence/llm) 保留修复前后评分与执行节点。[重放摘要](evidence/llm/replay-summary.json) 再次得到十题各 3/3。前端 `public/generated/case1.json` 至 `case10.json` 是这次通过后发布的模型画布，页面可点击“载入 LLM 编排”再运行。一次调用和十道挑选题不足以证明人工约束稳定提高模型成功率，也不覆盖全部 912 题、递归编排、结构检索或进化；这些需要固定更多重复次数并验证样本外题目。
+本次固定运行的 [模型决策与状态](evidence/llm/summary.json) 显示：人工结构条件 **10/10 题、30/30 组通过**；无人工结构条件 **7/10 题通过**。无人工结构的 case1、case8 模型正文为空，case6 的 JSON 截断，均标为结构无效，没有替模型补齐或记作评分零分；其余可执行请求的 [逐题 Spring Boot 报告](evidence/llm) 保留修复前后评分与执行节点。[重放摘要](evidence/llm/replay-summary.json) 再次得到十题各 3/3。前端 `public/generated/case1.json` 至 `case10.json` 是这次通过后发布的模型画布，页面可点击“载入 LLM 编排”再运行。一次调用和十道挑选题不足以证明人工约束稳定提高模型成功率。
+
+### 递归修订与结构检索
+
+同一脚本的 `--evolve` 从上周 `17-35` 的失败链 `validate-input → text-date-only → filter-date-rows → validate-output` 出发。按所给视频后半段的“示例结构、可用 Skill、模型生成 JSON、执行后继续修订”流程，使用同类型检索中的 case9 作**格式示例**（相似度仅 `0.07`，不视作可复用操作），把错误节点及原因交给模型。模型输出含 `elements` 和 `links` 的新拓扑；适配层校验后补齐平台画布字段，交给现有 Spring Boot `FLOW_RUN` 执行。视频直接向 FlowEngine 注册新 flow；本项目的 `FLOW_RUN` 已接受画布结构，因此复用这个入口。模型最多修订两次；候选须满足人工固定的检查顺序、排除已失败节点、保持三组输入 SHA-256 一致，并且三组全部通过、严格通过数高于旧结构才被接受，否则重跑并恢复已发布画布。本次一次修订就删去 `text-date-only`，结果由执行失败 **0/3** 变成 **3/3**；[模型拓扑与修订决策](evidence/llm/evolution-case7.json)、[失败报告](evidence/llm/evolution-seed-case7.json)和[修订后报告](evidence/llm/evolution-revised-case7.json)可分别核对。模型只收到失败 Skill 和错误原因，没有收到答案格的期望值。这是一次受限的失败反馈进化演示，不是大规模进化搜索。
+
+`scripts/scan-structures.py` 在本机官方原版 912 条指令上，用词项 TF-IDF 余弦相似度检索同任务类型的十份人工结构，并检查每题三组工作簿是否齐全；完整逐题检索结果留在忽略目录，只公开[全量汇总](evidence/llm/full-dataset-scan.json)。扫描覆盖 **912/912** 条，当前 Java Skill 仅支持十个已实现的题号，另外 **902** 条只得到检索候选、**没有执行或评分**。官方包中有 **7** 题缺少规范的三组文件名或组数。未支持题的最高相似度也只到 `0.3436`，因此不能把相似结构直接当作可运行 Skill；新增题需先实现并验证操作，再扩展后端题目目录。完整工作簿仍只在本机，不上传公开仓库。
+
+本机把官方 `spreadsheetbench_912_v0.1.tar.gz` 解压到 `local-results/full-dataset/` 后，在本仓库运行：
+
+```powershell
+python scripts/scan-structures.py --plan
+python scripts/scan-structures.py --execute
+python scripts/llm-orchestrate.py --evolve-plan
+& ..\research\.venv\Scripts\python.exe scripts\llm-orchestrate.py --evolve --output local-results\llm-evolution
+```
+
+全量扫描不调用模型；`--evolve` 最多再发两次付费调用，仍使用研究组用量账本。当前方法可迁移的部分是“相同类型先检索结构、模型据失败节点修订、三组严格评分选优、退步回滚”；不能仅凭这十份专用 Skill 宣称解决全部 SpreadsheetBench 题。

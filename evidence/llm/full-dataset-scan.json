@@ -1,0 +1,91 @@
+{
+  "dataset_version": "SpreadsheetBench v0.1",
+  "source_dataset_sha256": "e5137ecbec4273d91344a0c8feb2aff2d4a93d5881ac40e490250dfd8db227de",
+  "total_tasks": 912,
+  "manual_graphs_and_executable_task_ids": 10,
+  "retrieval_evaluated": 912,
+  "runtime_executed_in_this_scan": 0,
+  "previously_replayed_exact_tasks": 10,
+  "unsupported_for_current_java_skills": 902,
+  "missing_three_workbook_pairs": 7,
+  "irregular_workbook_task_ids": [
+    "371-33",
+    "591-29",
+    "43026",
+    "46444",
+    "4714",
+    "36478",
+    "52964"
+  ],
+  "unsupported_top1_similarity_bins": {
+    "0-0.2": 882,
+    "0.2-0.4": 20,
+    "0.4-0.6": 0,
+    "0.6-0.8": 0,
+    "0.8-1": 0
+  },
+  "highest_similarity_unsupported": [
+    {
+      "task": "57590",
+      "suggested_example": "38823",
+      "similarity": 0.3436,
+      "executable": false
+    },
+    {
+      "task": "54105",
+      "suggested_example": "40478",
+      "similarity": 0.3263,
+      "executable": false
+    },
+    {
+      "task": "53280",
+      "suggested_example": "40478",
+      "similarity": 0.237,
+      "executable": false
+    },
+    {
+      "task": "31011",
+      "suggested_example": "38823",
+      "similarity": 0.236,
+      "executable": false
+    },
+    {
+      "task": "57558",
+      "suggested_example": "34033",
+      "similarity": 0.2339,
+      "executable": false
+    },
+    {
+      "task": "41-47",
+      "suggested_example": "19-7",
+      "similarity": 0.2295,
+      "executable": false
+    },
+    {
+      "task": "53994",
+      "suggested_example": "38823",
+      "similarity": 0.2267,
+      "executable": false
+    },
+    {
+      "task": "51913",
+      "suggested_example": "38823",
+      "similarity": 0.2237,
+      "executable": false
+    },
+    {
+      "task": "37229",
+      "suggested_example": "38823",
+      "similarity": 0.2227,
+      "executable": false
+    },
+    {
+      "task": "59358",
+      "suggested_example": "38823",
+      "similarity": 0.2224,
+      "executable": false
+    }
+  ],
+  "method": "TF-IDF cosine on original instruction words; retrieve among ten manual graphs of the same instruction type",
+  "limit": "Similarity proposes a graph; it does not prove its Java Skill accepts a new workbook. New task IDs are deliberately not executed or scored."
+}

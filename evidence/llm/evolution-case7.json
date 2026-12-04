@@ -1,0 +1,67 @@
+{
+  "case": 7,
+  "task": "17-35",
+  "model": "deepseek/deepseek-flash",
+  "example_case": 9,
+  "example_task": "22-47",
+  "seed_order": [
+    "validate-input",
+    "text-date-only",
+    "filter-date-rows",
+    "validate-output"
+  ],
+  "seed_passed": 0,
+  "seed_failed_skill": "text-date-only",
+  "seed_failure": "text-date-only skill cannot parse Excel date in I2",
+  "attempts": [
+    {
+      "revision": 1,
+      "prompt_sha256": "61293d9fa94f65ac603068b34fc0bc2348a61f5f5b1438109a491c1e93463332",
+      "status": "passed",
+      "model_response_id": "e83a72a1-c3a5-421e-8891-7a6ecaee08fc",
+      "order": [
+        "validate-input",
+        "filter-date-rows",
+        "validate-output"
+      ],
+      "reason": "The task requires filtering rows A:E using date conditions from I2:J2 and writing results to I:M. filter-date-rows is the appropriate operation because it handles date-based row filtering directly, avoiding the failed text-date-only skill that cannot parse Excel dates.",
+      "model_graph": {
+        "id": "spreadsheetbench-17-35",
+        "elements": [
+          {
+            "id": "validate-input",
+            "skillId": "validate-input"
+          },
+          {
+            "id": "filter-date-rows",
+            "skillId": "filter-date-rows"
+          },
+          {
+            "id": "validate-output",
+            "skillId": "validate-output"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "validate-input",
+            "toElementId": "filter-date-rows"
+          },
+          {
+            "fromElementId": "filter-date-rows",
+            "toElementId": "validate-output"
+          }
+        ],
+        "reason": "The task requires filtering rows A:E using date conditions from I2:J2 and writing results to I:M. filter-date-rows is the appropriate operation because it handles date-based row filtering directly, avoiding the failed text-date-only skill that cannot parse Excel dates."
+      },
+      "after_passed": 3
+    }
+  ],
+  "accepted": true,
+  "rollback": false,
+  "final_order": [
+    "validate-input",
+    "filter-date-rows",
+    "validate-output"
+  ],
+  "final_passed": 3
+}
